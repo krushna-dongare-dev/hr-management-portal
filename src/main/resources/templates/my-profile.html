@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<section>
+    <div class="row">
+        <div class="col-md-6 offset-md-3 mt-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="container text-center">
+                        <img alt="image"src="img/default.jpg" style="height: 100px">
+                        <h5 th:text="${employee.empName}"></h5>
+                        <p> <i th:text="${employee.designation}"> </i></p>
+                        <hr>
+                    </div>
+                    <table class="table">
+                        <td><b>Gender</b></td>
+                        <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td><b>Email</b></td>
+                            <td th:text="${employee.email}"></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td><b>Gender</b></td>
+                            <td th:text="${employee.gender}"></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td><b>Date Of Birth</b></td>
+                            <td th:text="${employee.dateOfBirth}"></td>
+
+                        </tr>
+                        <tr>
+                            <th scope="row">4</th>
+                            <td><b>Date Of Birth</b></td>
+                            <td th:text="${employee.mobileNumber}"></td>
+
+                        </tr>
+                        <tr>
+                            <th scope="row">5</th>
+                            <td><b>Department</b></td>
+                            <td th:text="${employee.department}"></td>
+
+                        </tr>
+                        <tr>
+                            <th scope="row">6</th>
+                            <td><b>Current Address</b></td>
+                            <td th:text="${employee.currentAddress}"></td>
+
+                        </tr>
+                        <tr>
+                            <th scope="row">7</th>
+                            <td><b>Permanent Address</b></td>
+                            <td th:text="${employee.permanentAddress}"></td>
+
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

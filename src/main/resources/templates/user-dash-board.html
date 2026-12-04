@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{user-base::layout(~{::section})}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+</head>
+
+<body>
+<section>
+
+    <!-- Department Cards -->
+    <div class="row">
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body" style="cursor:pointer;">
+                    <b>Development[9]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card" style="cursor:pointer;">
+                <div class="card-body">
+                    <b>QA Testing[5]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card" style="cursor:pointer;">
+                <div class="card-body">
+                    <b>Networking[5]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card" style="cursor:pointer;">
+                <div class="card-body">
+                    <b>HR Team[4]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card" style="cursor:pointer;">
+                <div class="card-body">
+                    <b>Security[2]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card" style="cursor:pointer;">
+                <div class="card-body">
+                    <b>Sales Market[1]</b>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Status Cards -->
+    <div class="row mt-2">
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body bg-warning">
+                    <b style="color:white">Pending[9]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body bg-success">
+                    <b style="color:white">Approved[5]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body bg-info">
+                    <b style="color:white">Cancelled[5]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body bg-danger">
+                    <b style="color:white">Denied[4]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body bg-primary">
+                    <b style="color:white">All[2]</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-2 mt-2">
+            <div class="card">
+                <div class="card-body bg-secondary">
+                    <b style="color:white">Reminder[1]</b>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="row mb-5">
+
+        <div class="col-md-8 mt-3">
+            <div class="card">
+                <div class="card-body">
+
+                    <h5>Recent Activity</h5>
+                    <hr>
+
+                    <div class="table-responsive">
+
+                        <table id="example"
+                               class="table display nowrap"
+                               style="width:100%">
+
+                            <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Subject</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+
+                            <tr th:each="e, i : ${statusList}">
+
+                                <td th:text="${i.index + 1}"></td>
+
+                                <td th:text="${e.subject}"></td>
+
+                                <td th:text="${e.text}"></td>
+
+                                <td th:text="${e.addedDate}"></td>
+
+                                <td>
+
+                                    <span th:if="${e.status == 'PENDING'}"
+                                          class="badge bg-warning text-dark">
+                                        PENDING
+                                    </span>
+
+                                    <span th:if="${e.status == 'APPROVE'}"
+                                          class="badge bg-success">
+                                        APPROVED
+                                    </span>
+
+                                    <span th:if="${e.status == 'DENY'}"
+                                          class="badge bg-danger">
+                                        REJECTED
+                                    </span>
+
+                                    <span th:if="${e.status == 'CANCELLED'}"
+                                          class="badge bg-secondary">
+                                        CANCELLED
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Birthday and Anniversary Section -->
+        <div class="col-md-4 mt-3">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <h5>Up Coming Birthday, Anniversary</h5>
+                    <hr>
+
+                    <div class="d-flex justify-content-around v-100 mt-2">
+                        <img alt="img" src="img/kmd.jpeg"
+                             style="height:35px;width:35px;border-radius:50%">
+                        <b class="mt-1">Krushna Dongare</b>
+                        <i class="fa-solid fa-cake-candles mt-1"
+                           style="color:red"></i>
+                        <span class="mt-1">13-02-2027</span>
+                    </div>
+
+                    <div class="d-flex justify-content-around v-100 mt-2">
+                        <img alt="img" src="img/meena.avif"
+                             style="height:35px;width:35px;border-radius:50%">
+                        <b class="mt-1">Mona Kumari</b>
+                        <i class="fa-solid fa-gift mt-1"
+                           style="color:green"></i>
+                        <span class="mt-1">18-01-2027</span>
+                    </div>
+
+                    <div class="d-flex justify-content-around v-100 mt-2">
+                        <img alt="img" src="img/kmd.jpeg"
+                             style="height:35px;width:35px;border-radius:50%">
+                        <b class="mt-1">Krushna Dongare</b>
+                        <i class="fa-solid fa-cake-candles mt-1"
+                           style="color:red"></i>
+                        <span class="mt-1">13-02-2027</span>
+                    </div>
+
+                    <div class="d-flex justify-content-around v-100 mt-2">
+                        <img alt="img" src="img/meena.avif"
+                             style="height:35px;width:35px;border-radius:50%">
+                        <b class="mt-1">Mona Kumari</b>
+                        <i class="fa-solid fa-gift mt-1"
+                           style="color:green"></i>
+                        <span class="mt-1">18-01-2027</span>
+                    </div>
+
+                    <div class="d-flex justify-content-around v-100 mt-2">
+                        <img alt="img" src="img/kmd.jpeg"
+                             style="height:35px;width:35px;border-radius:50%">
+                        <b class="mt-1">Krushna Dongare</b>
+                        <i class="fa-solid fa-cake-candles mt-1"
+                           style="color:red"></i>
+                        <span class="mt-1">13-02-2027</span>
+                    </div>
+
+                    <div class="d-flex justify-content-around v-100 mt-2">
+                        <img alt="img" src="img/meena.avif"
+                             style="height:35px;width:35px;border-radius:50%">
+                        <b class="mt-1">Mona Kumari</b>
+                        <i class="fa-solid fa-gift mt-1"
+                           style="color:green"></i>
+                        <span class="mt-1">18-01-2027</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</body>
+</html>
